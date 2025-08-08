@@ -23,16 +23,32 @@ export const ResumePDFProfile = ({
   const { name, email, phone, url, summary, location } = profile;
   const iconProps = { email, phone, location, url };
 
+  // Filter out empty values and create contact items
+  const contactItems = Object.entries(iconProps)
+    .filter(([key, value]) => value)
+    .map(([key, value]) => ({ key, value }));
+
   return (
     <ResumePDFSection style={{ marginTop: spacing["4"] }}>
-      <ResumePDFText
-        bold={true}
-        themeColor={themeColor}
-        style={{ fontSize: "20pt" }}
+      {/* Centered Name */}
+      <View
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginBottom: spacing["1"],
+        }}
       >
-        {name}
-      </ResumePDFText>
-      {summary && <ResumePDFText>{summary}</ResumePDFText>}
+        <ResumePDFText
+          bold={true}
+          style={{
+            fontSize: "24pt",
+            letterSpacing: "0.5pt",
+            color: "#000000",
+          }}
+        >
+          {name.toUpperCase()}
+        </ResumePDFText>
+      </View>
       <View
         style={{
           ...styles.flexRowBetween,
@@ -95,6 +111,16 @@ export const ResumePDFProfile = ({
           );
         })}
       </View>
+      {/* Summary if provided */}
+      {summary && (
+        <View style={{ alignItems: "center", marginBottom: spacing["3"] }}>
+          <ResumePDFText
+            style={{ textAlign: "center", fontSize: "10pt", color: "#000000" }}
+          >
+            {summary}
+          </ResumePDFText>
+        </View>
+      )}
     </ResumePDFSection>
   );
 };

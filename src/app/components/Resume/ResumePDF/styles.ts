@@ -59,4 +59,30 @@ export const styles = StyleSheet.create({
     height: "13pt",
     fill: "#525252", // text-neutral-600
   },
+  // Clean, minimal styling for the new template
+  cleanText: {
+    fontFamily: "Arial",
+    color: "#000000",
+    lineHeight: 1.2,
+  },
+  sectionHeading: {
+    fontFamily: "Arial",
+    fontWeight: "bold",
+    fontSize: "12pt",
+    textTransform: "uppercase",
+    letterSpacing: "0.3pt",
+    color: "#000000",
+  },
+  bodyText: {
+    fontFamily: "Arial",
+    fontSize: "10pt",
+    color: "#000000",
+    lineHeight: 1.3,
+  },
+  boldText: {
+    fontFamily: "Arial",
+    fontWeight: "bold",
+    fontSize: "11pt",
+    color: "#000000",
+  },
 });

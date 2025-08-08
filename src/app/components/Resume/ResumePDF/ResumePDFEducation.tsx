@@ -1,7 +1,7 @@
 import { View } from "@react-pdf/renderer";
 import {
-  ResumePDFBulletList,
   ResumePDFSection,
+  ResumePDFBulletList,
   ResumePDFText,
 } from "components/Resume/ResumePDF/common";
 import { styles, spacing } from "components/Resume/ResumePDF/styles";
@@ -20,45 +20,62 @@ export const ResumePDFEducation = ({
 }) => {
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
-      {educations.map(
-        ({ school, degree, date, gpa, descriptions = [] }, idx) => {
-          // Hide school name if it is the same as the previous school
-          const hideSchoolName =
-            idx > 0 && school === educations[idx - 1].school;
-          const showDescriptions = descriptions.join() !== "";
+      {educations.map(({ school, degree, date, gpa, descriptions }, idx) => {
+        console.log("edd", educations[idx]);
 
-          return (
-            <View key={idx}>
-              {!hideSchoolName && (
-                <ResumePDFText bold={true}>{school}</ResumePDFText>
-              )}
-              <View
-                style={{
-                  ...styles.flexRowBetween,
-                  marginTop: hideSchoolName
-                    ? "-" + spacing["1"]
-                    : spacing["1.5"],
-                }}
+        // Clean the degree and GPA fields to remove any "Relevant Coursework" text
+        const cleanDegree = degree
+          .replace(/Relevant Coursework:.*/i, "")
+          .trim();
+        const cleanGpa = gpa
+          ? gpa.replace(/Relevant Coursework:.*/i, "").trim()
+          : "";
+
+        return (
+          <View key={idx} style={idx !== 0 ? { marginTop: spacing["4"] } : {}}>
+            {/* First line: School */}
+            <View>
+              <ResumePDFText
+                bold={true}
+                style={{ fontSize: "11pt", color: "#000000" }}
               >
-                <ResumePDFText>{`${
-                  gpa
-                    ? `${degree} - ${Number(gpa) ? gpa + " GPA" : gpa}`
-                    : degree
-                }`}</ResumePDFText>
-                <ResumePDFText>{date}</ResumePDFText>
-              </View>
-              {showDescriptions && (
-                <View style={{ ...styles.flexCol, marginTop: spacing["1.5"] }}>
-                  <ResumePDFBulletList
-                    items={descriptions}
-                    showBulletPoints={showBulletPoints}
-                  />
-                </View>
-              )}
+                {school}
+              </ResumePDFText>
             </View>
-          );
-        }
-      )}
+
+            {/* Second line: Degree | GPA and Date */}
+            <View
+              style={{
+                marginTop: spacing["1"],
+                ...styles.flexRowBetween,
+                alignItems: "flex-start",
+              }}
+            >
+              <ResumePDFText style={{ fontSize: "10pt", color: "#000000" }}>
+                {cleanDegree}
+                {cleanGpa && ` | GPA: ${cleanGpa}`}
+              </ResumePDFText>
+              <ResumePDFText style={{ fontSize: "10pt", color: "#000000" }}>
+                {date}
+              </ResumePDFText>
+            </View>
+
+            {/* Third line: Description */}
+            {descriptions.length > 0 && (
+              <View style={{ marginTop: spacing["1"] }}>
+                <ResumePDFText
+                  style={{
+                    fontSize: "9pt",
+                    color: "#000000",
+                  }}
+                >
+                  {descriptions.map((desc) => desc.trim()).join("")}
+                </ResumePDFText>
+              </View>
+            )}
+          </View>
+        );
+      })}
     </ResumePDFSection>
   );
 };

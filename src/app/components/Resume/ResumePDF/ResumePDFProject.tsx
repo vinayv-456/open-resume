@@ -18,22 +18,40 @@ export const ResumePDFProject = ({
 }) => {
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
-      {projects.map(({ project, date, descriptions }, idx) => (
-        <View key={idx}>
-          <View
-            style={{
-              ...styles.flexRowBetween,
-              marginTop: spacing["0.5"],
-            }}
-          >
-            <ResumePDFText bold={true}>{project}</ResumePDFText>
-            <ResumePDFText>{date}</ResumePDFText>
+      {projects.map(({ project, date, descriptions }, idx) => {
+        return (
+          <View key={idx} style={idx !== 0 ? { marginTop: spacing["1"] } : {}}>
+            <View
+              style={{ ...styles.flexRowBetween, alignItems: "flex-start" }}
+            >
+              <View style={{ flex: 1, marginRight: spacing["2"] }}>
+                <ResumePDFText
+                  bold={true}
+                  style={{ fontSize: "11pt", color: "#000000" }}
+                >
+                  {project}
+                </ResumePDFText>
+              </View>
+              <ResumePDFText
+                style={{
+                  fontSize: "10pt",
+                  color: "#000000",
+                  flexShrink: 0,
+                }}
+              >
+                {date}
+              </ResumePDFText>
+            </View>
+
+            {/* Project description on third line */}
+            {descriptions.length > 0 && (
+              <View style={{ ...styles.flexCol, marginTop: spacing["1.5"] }}>
+                <ResumePDFBulletList items={descriptions} />
+              </View>
+            )}
           </View>
-          <View style={{ ...styles.flexCol, marginTop: spacing["0.5"] }}>
-            <ResumePDFBulletList items={descriptions} />
-          </View>
-        </View>
-      ))}
+        );
+      })}
     </ResumePDFSection>
   );
 };

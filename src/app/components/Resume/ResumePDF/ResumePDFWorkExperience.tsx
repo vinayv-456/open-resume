@@ -19,27 +19,26 @@ export const ResumePDFWorkExperience = ({
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
       {workExperiences.map(({ company, jobTitle, date, descriptions }, idx) => {
-        // Hide company name if it is the same as the previous company
-        const hideCompanyName =
-          idx > 0 && company === workExperiences[idx - 1].company;
-
         return (
-          <View key={idx} style={idx !== 0 ? { marginTop: spacing["2"] } : {}}>
-            {!hideCompanyName && (
-              <ResumePDFText bold={true}>{company}</ResumePDFText>
-            )}
+          <View
+            key={idx}
+            style={idx !== 0 ? { marginTop: spacing["1.5"] } : {}}
+          >
             <View
-              style={{
-                ...styles.flexRowBetween,
-                marginTop: hideCompanyName
-                  ? "-" + spacing["1"]
-                  : spacing["1.5"],
-              }}
+              style={{ ...styles.flexRowBetween, alignItems: "flex-start" }}
             >
-              <ResumePDFText>{jobTitle}</ResumePDFText>
-              <ResumePDFText>{date}</ResumePDFText>
+              <ResumePDFText
+                bold={true}
+                style={{ fontSize: "11pt", color: "#000000" }}
+              >
+                {company}, {jobTitle}
+              </ResumePDFText>
+              <ResumePDFText style={{ fontSize: "10pt", color: "#000000" }}>
+                {date}
+              </ResumePDFText>
             </View>
-            <View style={{ ...styles.flexCol, marginTop: spacing["1.5"] }}>
+
+            <View style={{ ...styles.flexCol, marginTop: spacing["0.5"] }}>
               <ResumePDFBulletList items={descriptions} />
             </View>
           </View>

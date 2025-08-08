@@ -24,27 +24,26 @@ export const ResumePDFSection = ({
     }}
   >
     {heading && (
-      <View style={{ ...styles.flexRow, alignItems: "center" }}>
-        {themeColor && (
-          <View
-            style={{
-              height: "3.75pt",
-              width: "30pt",
-              backgroundColor: themeColor,
-              marginRight: spacing["3.5"],
-            }}
-            debug={DEBUG_RESUME_PDF_FLAG}
-          />
-        )}
+      <View style={{ ...styles.flexCol }}>
         <Text
           style={{
             fontWeight: "bold",
-            letterSpacing: "0.3pt", // tracking-wide -> 0.025em * 12 pt = 0.3pt
+            fontSize: "12pt",
+            textTransform: "uppercase",
+            letterSpacing: "0.3pt",
+            color: "#000000",
           }}
           debug={DEBUG_RESUME_PDF_FLAG}
         >
           {heading}
         </Text>
+        <View
+          style={{
+            height: "1pt",
+            backgroundColor: "#000000",
+            marginTop: spacing["0.5"],
+          }}
+        />
       </View>
     )}
     {children}
@@ -65,7 +64,7 @@ export const ResumePDFText = ({
   return (
     <Text
       style={{
-        color: themeColor || DEFAULT_FONT_COLOR,
+        color: "#000000",
         fontWeight: bold ? "bold" : "normal",
         ...style,
       }}
@@ -93,6 +92,7 @@ export const ResumePDFBulletList = ({
                 paddingLeft: spacing["2"],
                 paddingRight: spacing["2"],
                 lineHeight: "1.3",
+                color: "#000000",
               }}
               bold={true}
             >
@@ -102,7 +102,12 @@ export const ResumePDFBulletList = ({
           {/* A breaking change was introduced causing text layout to be wider than node's width
               https://github.com/diegomura/react-pdf/issues/2182. flexGrow & flexBasis fixes it */}
           <ResumePDFText
-            style={{ lineHeight: "1.3", flexGrow: 1, flexBasis: 0 }}
+            style={{
+              lineHeight: "1.3",
+              flexGrow: 1,
+              flexBasis: 0,
+              color: "#000000",
+            }}
           >
             {item}
           </ResumePDFText>
